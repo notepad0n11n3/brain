@@ -1,0 +1,17 @@
+### Clases Vim Hack
+
+      normalMode f 'caracter'       va al caracter de la linea
+      normalMode t 'caracter'       va un espacio antes del caracter de la linea
+
+
+### Editar dentro de tags <h1> <tittle>
+
+		ci" ci(   cit    t = tags   (<h1> <tittle> , etc)
+    <!----- <h1>Text test</h1> ---->
+
+
+### Desplazar codigo con :
+
+    :'<,'>m '>+2        Desplazar el codigo seleccionado 2 linea abajo
+    :'<,'>m '<-2        Desplazar el codigo seleccionado 2 lineas arriba
+
