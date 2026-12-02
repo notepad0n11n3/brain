@@ -1,12 +1,19 @@
 ### Clases Vim Hack
 
       normalMode f 'caracter'       va al caracter de la linea
+      normalMode F 'caracter'       regresa al caracter de la linea
+
       normalMode t 'caracter'       va un espacio antes del caracter de la linea
+      normalMode T 'caracter'       regresa al caracter de la linea
 
 
 ### Editar dentro de tags <h1> <tittle>
 
-		ci" ci(   cit    t = tags   (<h1> <tittle> , etc)
+		ci"
+		ci(   
+
+		cit    t = tags   (<h1> <tittle> , etc)
+
     <!----- <h1>Text test</h1> ---->
 
 
@@ -14,4 +21,108 @@
 
     :'<,'>m '>+2        Desplazar el codigo seleccionado 2 linea abajo
     :'<,'>m '<-2        Desplazar el codigo seleccionado 2 lineas arriba
+
+   v:: /palabra_aBuscar\c
+
+                   \c  no case sensitive
+                   \C  case sensitive
+
+### Eliminar Lineas en blanco
+
+   :g/^$/d
+
+
+   : g/^test/d     Elimina lineas con ^test
+   : v/^test/d     Conserva lineas con ^test
+
+### cantidad de coincidencias en el archivo... <3 <3 <3
+
+	 : %s/sbin//n
+	 : %s/sbin//ng           /n no ejecuta nada pero muestra el numero de coincidencias
+					 	 /g   global
+
+	 : %s/Failed passwords//n        "Muestra el numero de lineas con el patron Failed passwords"
+
+
+	 : %s/.*Failed password for \(invalid user \)\? \(\S\+\).*/\2      Puede contener o no 'invalid user' en la linea, \S cualquier caracter que no sea espacios en blanco  \S\+
+
+### Sustituciones
+
+	 :%s/management\c/test/g
+
+	 :%s#/usr/sbin#/prueba/de/concepto/g    (con # evitamos escapar / con \ ...<3)
+
+### Global Actions
+
+	 :g/^systemd/d       "Eliminar linea que inicien con systemd"
+
+	 :v/^systemd/d       "Conserva solo lineas que inicien con systemd"
+	 :g!/^systemd/d      "Conserva solo lineas que inicien con systemd"
+
+
+	 :g/^systemd/normal A  Texto de prueba al final de linea
+
+
+### Registros
+
+         al copiar se usan los registros " y 0 , al eliminar con dd solo se usa el registro " y 1 sin tocar el registro 0
+
+   "ayy      copia la linea al registro a
+   "Ayy      agrega la linea al contenido del registro a ....<3 <3 <3
+
+### Folds  Pliegues
+
+   zR    abrir todo en el archivo, recursivo
+   zM    cerrar todo, recursivo
+
+   zr    abre subfolds.recursivo de manera controlada
+   zm    cierra subfolds.recursivo de manera controlada                                                                  
+
+   za   abre/cierra el fold                                                                                              
+   zA   abre/cierra el fold recursivamente
+                                                                                                                         
+   zf   crea el fold
+                                                                                                                         
+   zo   open fold
+   zO   open fold recursive
+
+   zc   close fold
+   zC   close fold recursive
+
+   zd   delete fold
+   zD   delete fold recursive
+
+   zj   salto entre pliegues ....<3
+   zk   salto entre pliegues ....<3
+
+   vim:: set flodmehotd=indent      (dentro de un archivo, plegara todos los tabs)
+
+   vim:: set foldlevel=1         solo muestre los fold con 1 nivel de identacion
+   vim:: set foldlevel=2
+
+
+ ### Buffers
+
+  : b  folderNAme      (con las primera letras del archivo ya podemos saltar....<3 <3 <3)                   
+
+  : bd                 elimina el buffer actual
+  : %bd                elimina todos los buffers menos el actual
+
+
+ ### Redimencion de splits
+
+  10 Ctrl w -
+  10 Ctrl w +
+
+  10 Ctrl w |
+  10 Ctrl w \
+
+ ### VIMRC
+
+   set list        "hace visible los caracteres especiales en el archivo, $ - finalDeLinea ,  ^I - tab    " 
+
+   :set list                 "activa"
+   :set nolist  :set list!   "desactiva"
+
+
 
